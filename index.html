@@ -38,6 +38,55 @@ footer{border-top:1px solid var(--line);padding:35px 0;color:var(--muted);font-s
 
 .notFoundBox{margin-top:12px;padding:13px;border:1px dashed var(--line);border-radius:14px;background:var(--soft);display:flex;flex-direction:column;gap:6px}.notFoundBox span{font-size:12px;color:var(--muted);line-height:1.45}.notFoundBox .btn{align-self:flex-start;margin-top:3px}
 </style>
+<style>
+/* InspiRED refresh */
+:root{--shadow:0 24px 70px rgba(151,36,39,.12)}
+body{background-image:radial-gradient(ellipse at 10% 0%,rgba(255,98,94,.08),transparent 30%)}
+header{box-shadow:0 8px 26px rgba(65,20,20,.035)}
+.logo{letter-spacing:-.5px}
+.logoMark{border-radius:15px}
+.navlinks a{transition:color .18s ease}
+.landing{position:relative;overflow:hidden;background:radial-gradient(ellipse at 82% 18%,rgba(229,57,53,.17),transparent 34%),linear-gradient(180deg,var(--card),var(--bg))}
+.landing:after{content:"";position:absolute;width:420px;height:420px;border:1px solid rgba(229,57,53,.11);border-radius:50%;right:-190px;bottom:-235px;pointer-events:none}
+.landingGrid{position:relative;z-index:1}
+.landing h1{max-width:760px}
+.landingCard{position:relative;overflow:hidden}
+.landingCard:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,var(--red),#ff9b74)}
+.lineItem{transition:transform .18s ease,background .18s ease}
+.lineItem:hover{transform:translateX(4px);background:var(--redsoft)}
+.stat,.card,.landingCard{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.stat:hover,.subject:hover,.game:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--red) 36%,var(--line));box-shadow:var(--shadow)}
+.stat{position:relative;overflow:hidden}
+.stat:after{content:"";position:absolute;width:72px;height:72px;right:-28px;top:-28px;border-radius:50%;background:var(--redsoft);opacity:.65}
+.stat .n,.stat .l{position:relative;z-index:1}
+.btn,.accountBtn,.icon,.promptBtn{transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+.btn:focus-visible,.accountBtn:focus-visible,.icon:focus-visible,.promptBtn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid color-mix(in srgb,var(--red) 42%,transparent);outline-offset:2px}
+.primary:hover,.accountBtn:hover{box-shadow:0 14px 32px rgba(229,57,53,.3)}
+.section{scroll-margin-top:88px}
+.sectionTitle h2{letter-spacing:-1.5px}
+.subject,.game{border-radius:24px}
+.aiWrap{border-radius:26px}
+.aiSide{background:linear-gradient(180deg,var(--card),var(--soft))}
+.contextBox{border:1px solid color-mix(in srgb,var(--red) 12%,transparent)}
+.aiHead{align-items:center}
+.aiInput{background:var(--card)}
+.aiInput input{min-height:48px}
+.aiSettingsBtn{width:100%;margin-top:12px}
+.aiPrivacyNote{margin:12px 4px 0;font-size:11px;line-height:1.55;color:var(--muted)}
+.guestBtn{width:100%;margin-top:10px}
+.helper a{color:var(--red);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.accountRecovery{margin:9px 0 0;padding:11px 12px;border-radius:12px;background:var(--soft);color:var(--muted);font-size:12px;line-height:1.5}
+.accountRecovery b{color:var(--text)}
+.keyInput{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.keyActions{display:flex;gap:9px;margin-top:12px}
+.keyActions .btn{flex:1}
+.keyHelp{font-size:12px;line-height:1.6;color:var(--muted)}
+.keyHelp a{color:var(--red);font-weight:800}
+.online{white-space:nowrap}
+@media(max-width:850px){.landing{min-height:auto}.landingGrid{gap:28px}.aiSide{background:var(--card)}}
+@media(max-width:560px){.landing h1{letter-spacing:-2.3px}.landingCard{padding:22px;border-radius:23px}.sectionTitle h2{font-size:28px}.aiSide{padding:15px}.messages{padding:16px}.msg{max-width:94%}.stat{padding:16px}.stat .n{font-size:27px}.keyActions{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+</style>
 </head>
 <body>
 <header>
@@ -91,8 +140,8 @@ footer{border-top:1px solid var(--line);padding:35px 0;color:var(--muted);font-s
 
  <section class="section" id="materias"><div class="container"><div class="sectionTitle"><div class="eyebrow">Conteúdos</div><h2>Matérias da sua série</h2><p>Selecione uma matéria para conversar com a IA sobre ela.</p></div><div class="grid3" id="subjects"></div></div></section>
 
- <section class="section" id="ia"><div class="container"><div class="sectionTitle"><div class="eyebrow">InspiRED IA</div><h2>Aprenda conversando.</h2><p>A IA usa seu nome, escola, série e matéria escolhida como contexto.</p></div>
-  <div class="card aiWrap"><aside class="aiSide"><h3>Contexto</h3><p>Quanto mais específico for o assunto, melhor será a explicação.</p><div class="contextBox"><small>Estudante</small><b id="aiStudent">—</b><small style="display:block;margin-top:9px">Série</small><b id="aiGrade">—</b></div><button class="promptBtn" onclick="quickPrompt('Explique este conteúdo de um jeito simples, como se eu estivesse vendo pela primeira vez.')">💡 Explicar de forma simples</button><button class="promptBtn" onclick="quickPrompt('Faça um resumo curto e depois me faça 3 perguntas para eu testar se entendi.')">📝 Resumir e testar</button><button class="promptBtn" onclick="quickPrompt('Crie uma questão de nível médio, espere minha resposta e depois corrija explicando o erro.')">🎯 Criar exercício</button></aside>
+ <section class="section" id="ia"><div class="container"><div class="sectionTitle"><div class="eyebrow">InspiRED IA</div><h2>Aprenda conversando.</h2><p>A IA usa sua série e a matéria escolhida para adaptar as explicações.</p></div>
+  <div class="card aiWrap"><aside class="aiSide"><h3>Contexto</h3><p>Quanto mais específico for o assunto, melhor será a explicação.</p><div class="contextBox"><small>Estudante</small><b id="aiStudent">—</b><small style="display:block;margin-top:9px">Série</small><b id="aiGrade">—</b></div><button class="promptBtn" onclick="quickPrompt('Explique este conteúdo de um jeito simples, como se eu estivesse vendo pela primeira vez.')">💡 Explicar de forma simples</button><button class="promptBtn" onclick="quickPrompt('Faça um resumo curto e depois me faça 3 perguntas para eu testar se entendi.')">📝 Resumir e testar</button><button class="promptBtn" onclick="quickPrompt('Crie uma questão de nível médio, espere minha resposta e depois corrija explicando o erro.')">🎯 Criar exercício</button><p class="aiPrivacyNote">O tutor usa uma conexão segura do site. Evite incluir dados pessoais nas perguntas.</p></aside>
    <div class="aiMain"><div class="aiHead"><div><b>InspiRED IA</b><div class="muted" style="font-size:12px">Tutor de estudos</div></div><span class="online" id="aiStatus">● tutor local pronto</span></div><div class="messages" id="messages"><div class="msg aiMsg">Olá! 👋 Escolha uma matéria acima ou escreva uma dúvida. Vou considerar sua série para explicar o assunto no nível certo.</div></div><div class="aiInput"><input id="aiInput" placeholder="Pergunte sobre o que você está estudando..." onkeydown="if(event.key==='Enter')sendAI()"><button class="btn primary" onclick="sendAI()">Enviar</button></div></div>
   </div>
  </div></section>
@@ -110,7 +159,7 @@ footer{border-top:1px solid var(--line);padding:35px 0;color:var(--muted);font-s
 <footer><div class="container footerRow"><div><b style="color:var(--red)">InspiRED</b><div>Estude. Pratique. Evolua.</div></div><div>Protótipo escolar</div></div></footer>
 
 <!-- Account -->
-<div class="overlay" id="accountModal"><div class="modal"><div class="modalHead"><div><div class="eyebrow">Conta do aluno</div><h2>Criar ou entrar</h2></div><button class="close" onclick="closeModal('accountModal')">✕</button></div><p class="muted" style="font-size:14px;line-height:1.5">Use seu nome completo para identificar a conta. No ranking, ele aparece abreviado. Se já existir uma conta com o mesmo nome e escola, o PIN será usado para entrar nela.</p><div class="form"><label>NOME COMPLETO</label><input class="input" id="nameInput" placeholder="Seu nome completo" autocomplete="name"><label>ESCOLA</label><div class="searchRow"><input class="input" id="accountSchoolSearch" placeholder="Nome da escola..."><button class="btn primary" type="button" onclick="searchAccountSchools()">Buscar</button></div><div class="searchRow" style="margin-top:8px"><input class="input" id="accountRegionSearch" placeholder="Região, cidade, bairro ou estado..."><button class="btn secondary" type="button" onclick="searchAccountSchoolsByRegion()">🔎 Região</button></div><button class="btn secondary" type="button" style="margin-top:8px" onclick="nearbyAccountSchools()">📍 Procurar perto de mim</button><div class="schoolResults" id="accountSchoolResults"></div><div class="notFoundBox"><b>Não achou sua escola?</b><span>Informe o nome manualmente. Depois você poderá confirmar o sistema de ensino.</span><button class="btn secondary" type="button" onclick="manualSchool('account')">➕ Informar escola manualmente</button></div><div id="selectedAccountSchool" class="note" style="display:none;background:var(--redsoft);padding:11px;border-radius:12px;color:var(--text)"></div><label>SÉRIE</label><select class="select" id="gradeInput"><option value="">Selecione sua série</option><option>6º ano</option><option>7º ano</option><option>8º ano</option><option>9º ano</option><option>1º ano do Ensino Médio</option><option>2º ano do Ensino Médio</option><option>3º ano do Ensino Médio</option></select><label>PIN DA CONTA</label><input class="input" id="pinInput" type="password" inputmode="numeric" minlength="4" maxlength="8" placeholder="4 a 8 números" autocomplete="current-password"><button class="btn primary" id="accountSubmitBtn" onclick="createAccount()">Criar / entrar →</button></div><p class="helper">O PIN serve para impedir que outra pessoa entre em uma conta só por saber o nome e a escola. Não use sua senha de outros sites.</p></div></div>
+<div class="overlay" id="accountModal"><div class="modal"><div class="modalHead"><div><div class="eyebrow">Conta do aluno</div><h2>Criar ou entrar</h2></div><button class="close" onclick="closeModal('accountModal')">✕</button></div><p class="muted" style="font-size:14px;line-height:1.5">Use seu nome completo para identificar a conta. No ranking, ele aparece abreviado. Se já existir uma conta com o mesmo nome e escola, o PIN será usado para entrar nela.</p><div class="form"><label>NOME COMPLETO</label><input class="input" id="nameInput" placeholder="Seu nome completo" autocomplete="name"><label>ESCOLA</label><div class="searchRow"><input class="input" id="accountSchoolSearch" placeholder="Nome da escola..."><button class="btn primary" type="button" onclick="searchAccountSchools()">Buscar</button></div><div class="searchRow" style="margin-top:8px"><input class="input" id="accountRegionSearch" placeholder="Região, cidade, bairro ou estado..."><button class="btn secondary" type="button" onclick="searchAccountSchoolsByRegion()">🔎 Região</button></div><button class="btn secondary" type="button" style="margin-top:8px" onclick="nearbyAccountSchools()">📍 Procurar perto de mim</button><div class="schoolResults" id="accountSchoolResults"></div><div class="notFoundBox"><b>Não achou sua escola?</b><span>Informe o nome manualmente. Depois você poderá confirmar o sistema de ensino.</span><button class="btn secondary" type="button" onclick="manualSchool('account')">➕ Informar escola manualmente</button></div><div id="selectedAccountSchool" class="note" style="display:none;background:var(--redsoft);padding:11px;border-radius:12px;color:var(--text)"></div><label>SÉRIE</label><select class="select" id="gradeInput"><option value="">Selecione sua série</option><option>6º ano</option><option>7º ano</option><option>8º ano</option><option>9º ano</option><option>1º ano do Ensino Médio</option><option>2º ano do Ensino Médio</option><option>3º ano do Ensino Médio</option></select><label>PIN DA CONTA</label><input class="input" id="pinInput" type="password" inputmode="numeric" minlength="4" maxlength="8" placeholder="4 a 8 números" autocomplete="current-password"><button class="btn primary" id="accountSubmitBtn" onclick="createAccount()">Criar / entrar →</button><div class="accountRecovery" id="accountError" role="alert" style="display:none"></div><button class="btn secondary guestBtn" type="button" onclick="continueAsGuest()">Continuar como visitante</button></div><p class="helper">O PIN protege a conta online. Se esqueceu, use o modo visitante para estudar sem acessar o progresso antigo; a redefinição exige o responsável pelo banco de dados.</p></div></div>
 
 <!-- Minha conta -->
 <div class="overlay" id="profileModal"><div class="modal"><div class="modalHead"><div><div class="eyebrow">Meus dados</div><h2>Minha conta</h2></div><button class="close" onclick="closeModal('profileModal')">✕</button></div><p class="muted" style="font-size:13px;line-height:1.5;margin:8px 0 0">Confira e edite suas informações. Clique no lápis para alterar um dado.</p><div class="form" style="margin-top:12px">
@@ -118,7 +167,7 @@ footer{border-top:1px solid var(--line);padding:35px 0;color:var(--muted);font-s
  <div class="profField"><label>ESCOLA</label><div class="profRow" id="profRow_school"><div class="profValue" id="profDisplay_school">—</div><button class="editIconBtn" onclick="editProfileField('school')" title="Editar escola">✏️</button></div></div>
  <div class="profField"><label>SÉRIE</label><div class="profRow" id="profRow_grade"><div class="profValue" id="profDisplay_grade">—</div><button class="editIconBtn" onclick="editProfileField('grade')" title="Editar série">✏️</button></div></div>
  <div class="profField"><label>SISTEMA DE ENSINO</label><div class="profRow" id="profRow_system"><div class="profValue" id="profDisplay_system">—</div><button class="editIconBtn" onclick="editProfileField('system')" title="Editar sistema de ensino">✏️</button></div></div>
-</div><p class="helper">A sessão desta conta fica salva neste navegador. O progresso online continua no ranking.</p><div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line)"><button class="btn secondary" type="button" style="width:100%" onclick="logoutAccount()">🚪 Sair da conta</button></div></div></div>
+</div><p class="helper" id="profileSessionHelp">A sessão desta conta fica salva neste navegador. O progresso online continua no ranking.</p><div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line)"><button class="btn secondary" type="button" style="width:100%" onclick="logoutAccount()">🚪 Sair da conta</button></div></div></div>
 
 <!-- Quiz -->
 <div class="overlay" id="quizModal"><div class="modal"><div class="modalHead"><div><div class="eyebrow">Desafio</div><h2 id="quizTitle">Questão</h2></div><button class="close" onclick="closeModal('quizModal')">✕</button></div><div class="quizQ" id="quizQuestion"></div><div class="options" id="quizOptions"></div><div class="result" id="quizResult"></div></div></div>
@@ -282,14 +331,19 @@ function supabaseReady(){
 async function supabaseRpc(fn,body={}){
   if(!supabaseReady())throw new Error('Banco online ainda não configurado.');
   const url=SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/rpc/'+fn;
-  const res=await fetch(url,{
-    method:'POST',
-    headers:{
-      'Content-Type':'application/json',
-      'apikey':SUPABASE_KEY
-    },
-    body:JSON.stringify(body)
-  });
+  let res;
+  try{
+    res=await fetch(url,{
+      method:'POST',
+      headers:{
+        'Content-Type':'application/json',
+        'apikey':SUPABASE_KEY
+      },
+      body:JSON.stringify(body)
+    });
+  }catch(e){
+    throw new Error('Não consegui conectar ao Supabase. A URL do projeto pode estar incorreta ou indisponível. No painel do Supabase, abra Project Settings → API e confira o Project URL usado no HTML. Você também pode continuar como visitante.');
+  }
   const raw=await res.text();
   let data=null;
   try{data=raw?JSON.parse(raw):null}catch(e){data=raw}
@@ -368,9 +422,11 @@ function toast(t){const x=$('toast');x.textContent=t;x.style.display='block';cle
 function openModal(id){$(id).style.display='flex'}function closeModal(id){$(id).style.display='none'}
 function openAccount(){const u=JSON.parse(localStorage.inspiredUser||'null');if(u)openProfileModal();else openModal('accountModal')}
 function openProfileModal(){const u=JSON.parse(localStorage.inspiredUser||'null');if(!u){openModal('accountModal');return}renderProfileModal(u);openModal('profileModal')}
-function renderProfileModal(u){$('profDisplay_name').textContent=u.name||'—';$('profDisplay_school').textContent=u.school||'—';$('profDisplay_grade').textContent=u.grade||'—';$('profDisplay_system').textContent=getUserSystem(u);['name','school','grade','system'].forEach(closeProfileEditor)}
+function renderProfileModal(u){$('profDisplay_name').textContent=u.name||'—';$('profDisplay_school').textContent=u.school||'—';$('profDisplay_grade').textContent=u.grade||'—';$('profDisplay_system').textContent=getUserSystem(u);$('profileSessionHelp').textContent=u.guest?'Seu perfil e progresso de visitante ficam salvos somente neste navegador.':'A sessão desta conta fica salva neste navegador. O progresso online continua no ranking.';['name','school','grade','system'].forEach(closeProfileEditor)}
 function logoutAccount(){
-  if(!confirm('Tem certeza que deseja sair da conta? Sua sessão será removida deste navegador, mas a conta e o progresso online continuarão salvos para você entrar novamente com nome, escola e PIN.'))return;
+  const u=JSON.parse(localStorage.inspiredUser||'null');
+  const message=u?.guest?'Sair do modo visitante? O perfil e o progresso local deste navegador serão removidos.':'Tem certeza que deseja sair da conta? Sua sessão será removida deste navegador, mas a conta e o progresso online continuarão salvos para você entrar novamente com nome, escola e PIN.';
+  if(!confirm(message))return;
   localStorage.removeItem('inspiredUser');
   document.body.classList.remove('hasAccount');
   closeModal('profileModal');
@@ -399,6 +455,21 @@ function profApplySchool(name){const system=detectTeachingSystem(name);updateUse
 function profSelectSchool(i){const x=window.profSchoolData[i];const name=x.display_name.split(',')[0].trim();profApplySchool(name)}
 function profManualSchool(){const input=prompt('Digite o nome completo da sua escola:');if(!input||!input.trim())return;profApplySchool(input.trim())}
 let selectedAccountSchool='';
+function continueAsGuest(){
+  const name=$('nameInput').value.trim();
+  const grade=$('gradeInput').value;
+  if(!name||!grade){toast('Para continuar como visitante, informe seu nome e sua série.');return}
+  const school=selectedAccountSchool||$('accountSchoolSearch').value.trim()||'Estudos pessoais';
+  const system=detectTeachingSystem(school);
+  localStorage.setItem('inspiredUser',JSON.stringify({
+    name,school,grade,system,created:Date.now(),xp:0,questions:0,
+    streak:0,progress:0,online:false,guest:true
+  }));
+  closeModal('accountModal');
+  showApp();
+  toast('Modo visitante: seu progresso fica salvo somente neste navegador.');
+}
+
 async function createAccount(){
   const name=$('nameInput').value.trim();
   const school=selectedAccountSchool||$('accountSchoolSearch').value.trim();
@@ -409,6 +480,7 @@ async function createAccount(){
 
   const btn=$('accountSubmitBtn');
   if(btn){btn.disabled=true;btn.textContent='Verificando...'}
+  $('accountError').style.display='none';
   try{
     if(!supabaseReady()){
       const system=detectTeachingSystem(school);
@@ -442,7 +514,9 @@ async function createAccount(){
     if(row?.reason==='PIN_INVALID')throw new Error('O PIN precisa ter de 4 a 8 números.');
     throw new Error('Não foi possível criar a conta.');
   }catch(e){
-    toast(e.message||'Não foi possível criar/entrar na conta.');
+    const error=$('accountError');
+    error.textContent=e.message||'Não foi possível criar/entrar na conta.';
+    error.style.display='block';
   }finally{
     if(btn){btn.disabled=false;btn.textContent='Criar / entrar →'}
   }
@@ -455,7 +529,7 @@ function manualSchool(where){const input=prompt('Digite o nome completo da sua e
 function selectAccountSchool(i){const x=window.accountSchoolData[i];selectedAccountSchool=x.display_name.split(',')[0].trim();window.selectedAccountSystem=detectTeachingSystem(selectedAccountSchool);$('selectedAccountSchool').style.display='block';$('selectedAccountSchool').innerHTML='🏫 <b>Escola selecionada:</b> '+escapeHtml(selectedAccountSchool)+'<br><span style="font-size:12px;color:var(--muted)">Sistema: <b>'+escapeHtml(window.selectedAccountSystem)+'</b></span>';$('accountSchoolResults').innerHTML='';toast('Escola selecionada!');}
 
 function renderSchoolSummary(u){if(!u)return;const sys=getUserSystem(u);if($('schoolTitle'))$('schoolTitle').textContent=u.school||'Sua escola';if($('schoolSectionLead'))$('schoolSectionLead').textContent='Escola vinculada à sua conta • '+(u.grade||'série não informada');if($('loggedSchoolName'))$('loggedSchoolName').textContent=u.school||'—';if($('loggedStudentName'))$('loggedStudentName').textContent=u.name||'—';if($('loggedGrade'))$('loggedGrade').textContent=u.grade||'—';if($('loggedSystem'))$('loggedSystem').textContent=sys||'Não identificado';}
-function showApp(){const u=JSON.parse(localStorage.inspiredUser||'null');if(!u)return;document.body.classList.add('hasAccount');$('landing').style.display='none';$('app').style.display='block';$('userName').textContent=u.name;$('accountBtn').textContent='Minha conta';$('aiStudent').textContent=u.name;$('aiGrade').textContent=u.grade;renderSchoolSummary(u);renderStats();renderSubjects();renderCurriculum();loadLeaderboard();updateAIStatus();}
+function showApp(){const u=JSON.parse(localStorage.inspiredUser||'null');if(!u)return;document.body.classList.add('hasAccount');$('landing').style.display='none';$('app').style.display='block';$('userName').textContent=u.name;$('accountBtn').textContent=u.guest?'Visitante':'Minha conta';$('aiStudent').textContent=u.name;$('aiGrade').textContent=u.grade;renderSchoolSummary(u);renderStats();renderSubjects();renderCurriculum();loadLeaderboard();updateAIStatus();}
 function renderStats(){const u=JSON.parse(localStorage.inspiredUser);$('streak').textContent=u.streak||0;$('xp').textContent=u.xp||0;$('questions').textContent=u.questions||0;$('progress').textContent=(u.progress||0)+'%'}
 function updateUser(fn){const u=JSON.parse(localStorage.inspiredUser);fn(u);localStorage.inspiredUser=JSON.stringify(u);renderStats();renderSchoolSummary(u);syncProgressOnline(u).then(()=>loadLeaderboard())}
 function renderSubjects(){const u=JSON.parse(localStorage.inspiredUser);const data=curriculum[u.grade]||{};$('subjects').innerHTML=Object.entries(data).map(([s,topics])=>`<article class="card subject"><div class="subjectIcon">${subjectsIcons[s]||'📚'}</div><h3>${s}</h3><p>${topics.length} tópicos disponíveis para sua série.</p><button onclick="chooseSubject('${s.replace(/'/g,"\\'")}')">Estudar ${s} →</button></article>`).join('')}
@@ -535,42 +609,13 @@ function formatAIText(text){
 }
 function addMsg(text,cls){const d=document.createElement('div');d.className='msg '+cls;d.innerHTML=formatAIText(text);$('messages').appendChild(d);$('messages').scrollTop=$('messages').scrollHeight}
 const GEMINI_MODEL='gemini-3.1-flash-lite';
-const GEMINI_ENDPOINT='https://generativelanguage.googleapis.com/v1beta/interactions';
-
-// A chave não fica publicada no código.
-// Ela é salva somente no navegador em que o aluno configurar a IA.
-function getGeminiKey(){
-  return (localStorage.getItem('inspiredGeminiKey')||'').trim();
-}
+const GEMINI_ENDPOINT='/api/gemini';
 
 function updateAIStatus(){
   const el=$('aiStatus');
   if(!el)return;
-  el.textContent=getGeminiKey()?'● Gemini conectada':'● tutor local pronto';
-  el.style.color=getGeminiKey()?'#2e9d5b':'#b7791f';
-}
-
-function configureGemini(){
-  const current=getGeminiKey();
-  const message=current
-    ? 'Já existe uma chave salva neste navegador. Cole uma nova chave Gemini para substituir. Para remover, deixe vazio e confirme.'
-    : 'Cole sua chave da Gemini API criada no Google AI Studio. Ela ficará salva somente neste navegador:';
-
-  const key=prompt(message,'');
-  if(key===null)return false;
-
-  const clean=key.trim();
-  if(!clean){
-    localStorage.removeItem('inspiredGeminiKey');
-    updateAIStatus();
-    alert('Chave da Gemini removida deste navegador.');
-    return false;
-  }
-
-  localStorage.setItem('inspiredGeminiKey',clean);
-  updateAIStatus();
-  alert('Chave da Gemini salva neste navegador! Agora você já pode conversar com a IA.');
-  return true;
+  el.textContent='● Gemini protegida no servidor';
+  el.style.color='#2e9d5b';
 }
 
 function extractGeminiText(data){
@@ -588,16 +633,12 @@ function extractGeminiText(data){
 }
 
 async function askGemini(q,u){
-  if(!getGeminiKey()){
-    throw new Error('Nenhuma chave Gemini configurada.');
-  }
-
   const grade=u.grade||'série não informada';
   const subject=selectedSubject||'matéria geral';
   const system=getUserSystem(u)||'Não identificado';
   const topics=(curriculum[grade]&&curriculum[grade][subject])?curriculum[grade][subject].slice(0,12):[];
 
-  const systemInstruction=`Você é o tutor de estudos do InspiRED, uma plataforma escolar brasileira.\n\nAluno: ${u.name||'estudante'}\nSérie: ${grade}\nEscola: ${u.school||'não informada'}\nSistema de ensino: ${system}\nMatéria atual: ${subject}\nTópicos cadastrados para esta matéria: ${topics.join(', ')||'nenhum cadastrado'}\n\nExplique em português do Brasil, de forma clara, didática e adequada à idade/série do aluno. Incentive o raciocínio e não faça a atividade inteira quando o objetivo for ensinar. Pode explicar, resumir, criar exercícios e corrigir respostas. Não invente capítulos, páginas, apostilas ou conteúdo específico de uma escola/sistema de ensino. Se o aluno pedir algo que dependa de material específico que você não recebeu, diga claramente que precisa do conteúdo fornecido para ser fiel. Não finja ter acesso ao material da escola.`;
+  const systemInstruction=`Você é o tutor de estudos do InspiRED, uma plataforma escolar brasileira.\n\nAluno: estudante\nSérie: ${grade}\nSistema de ensino: ${system}\nMatéria atual: ${subject}\nTópicos cadastrados para esta matéria: ${topics.join(', ')||'nenhum cadastrado'}\n\nExplique em português do Brasil, de forma clara, didática e adequada à idade/série do aluno. Incentive o raciocínio e não faça a atividade inteira quando o objetivo for ensinar. Pode explicar, resumir, criar exercícios e corrigir respostas. Não invente capítulos, páginas, apostilas ou conteúdo específico de uma escola/sistema de ensino. Se o aluno pedir algo que dependa de material específico que você não recebeu, diga claramente que precisa do conteúdo fornecido para ser fiel. Não finja ter acesso ao material da escola.`;
 
   const history=[...document.querySelectorAll('#messages .msg')]
     .slice(-8)
@@ -613,10 +654,7 @@ async function askGemini(q,u){
   try{
     res=await fetch(GEMINI_ENDPOINT,{
       method:'POST',
-      headers:{
-        'Content-Type':'application/json',
-        'x-goog-api-key':getGeminiKey()
-      },
+      headers:{'Content-Type':'application/json'},
       body:JSON.stringify({
         model:GEMINI_MODEL,
         system_instruction:systemInstruction,
@@ -635,12 +673,6 @@ async function askGemini(q,u){
   const data=await res.json().catch(()=>({}));
 
   if(!res.ok){
-    if(res.status===401||res.status===403){
-      localStorage.removeItem('inspiredGeminiKey');
-      updateAIStatus();
-      throw new Error('A chave da Gemini foi recusada (HTTP '+res.status+'). Ela foi removida deste navegador. O tutor local continuará funcionando.');
-    }
-
     const msg=data?.error?.message||('Erro HTTP '+res.status);
     throw new Error(msg);
   }
@@ -672,21 +704,18 @@ async function sendAI(){
 
   try{
     let answer='';
+    let usingLocalFallback=false;
 
-    // Se existir uma chave Gemini salva, tenta usar a Gemini primeiro.
-    // Se não houver chave ou a Gemini falhar, o tutor local responde automaticamente.
-    if(getGeminiKey()){
-      try{
-        answer=await askGemini(q,u);
-      }catch(e){
-        console.warn('Gemini indisponível. Usando tutor local.',e);
-        answer=generateTutor(q,u);
-      }
-    }else{
+    try{
+      answer=await askGemini(q,u);
+    }catch(e){
+      console.warn('Gemini indisponível. Usando tutor local.',e);
       answer=generateTutor(q,u);
+      usingLocalFallback=true;
     }
 
     typing.remove();
+    if(usingLocalFallback)answer='⚠️ A IA online está indisponível no momento; respondi com o tutor local.\n\n'+answer;
     addMsg(answer,'aiMsg');
   }catch(err){
     typing.remove();
@@ -893,7 +922,7 @@ function generateTutor(q,u){
     return `${context}\n\nVocê perguntou sobre **${matchedTopic}**. Esse assunto está cadastrado para sua série, mas meu modo local ainda não tem uma aula pronta específica para ele.\n\nPosso ajudar melhor se você escrever uma dúvida concreta, por exemplo: “qual é a ideia principal de ${matchedTopic}?” ou “me dê um exemplo de ${matchedTopic}”.`;
   }
 
-  return `${context}\n\nEntendi sua dúvida: “${q}”.\n\nEstou no **modo local** porque não há uma IA online conectada neste navegador. Mesmo assim, tenho aulas prontas para vários conteúdos, como **Revolução Francesa**, **Revolução Industrial**, **Capitanias Hereditárias**, **frações**, **porcentagem**, **Teorema de Pitágoras**, **função afim**, **função quadrática**, **probabilidade**, **Leis de Newton**, **citologia**, **genética** e **SOH-CAH-TOA**.\n\nNa sua matéria atual, os conteúdos são: ${topics.slice(0,10).join(', ')}.\n\nDigite o nome de um deles que eu continuo.`;
+  return `${context}\n\nEntendi sua dúvida: “${q}”.\n\nEstou usando o **modo local** porque a conexão com a IA online não está disponível agora. Mesmo assim, tenho aulas prontas para vários conteúdos, como **Revolução Francesa**, **Revolução Industrial**, **Capitanias Hereditárias**, **frações**, **porcentagem**, **Teorema de Pitágoras**, **função afim**, **função quadrática**, **probabilidade**, **Leis de Newton**, **citologia**, **genética** e **SOH-CAH-TOA**.\n\nNa sua matéria atual, os conteúdos são: ${topics.slice(0,10).join(', ')}.\n\nDigite o nome de um deles que eu continuo.`;
 }
 
 function nqIncludes(q,topic){return !!topic && (q.includes(topic)||topic.includes(q));}
@@ -908,11 +937,10 @@ Conversa recente do aluno com o tutor de estudos (se ela mostrar um assunto espe
 }
 function stripJsonFence(t){return String(t||'').trim().replace(/^```(?:json)?/i,'').replace(/```$/,'').trim()}
 async function generateQuizQuestions(u,count){
-  if(!getGeminiKey())return null;
   try{
     const context=buildGameContext(u);
     const instruction=`Você cria questões de múltipla escolha para um app de estudos escolar brasileiro (InspiRED). Gere exatamente ${count} questões, no nível de dificuldade adequado à série do aluno, sobre o assunto indicado no contexto. Cada questão deve ter 4 alternativas plausíveis e apenas uma correta. Responda SOMENTE com um JSON válido, sem markdown, sem explicações, no formato exato: [{"q":"pergunta","o":["alternativa A","alternativa B","alternativa C","alternativa D"],"a":0}]. O campo "a" é o índice (0 a 3) da alternativa correta.`;
-    const res=await fetch(GEMINI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':getGeminiKey()},body:JSON.stringify({model:GEMINI_MODEL,system_instruction:instruction,input:context,store:false,generation_config:{thinking_level:'low',max_output_tokens:900}})});
+    const res=await fetch(GEMINI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:GEMINI_MODEL,system_instruction:instruction,input:context,store:false,generation_config:{thinking_level:'low',max_output_tokens:900}})});
     const data=await res.json().catch(()=>({}));
     if(!res.ok)return null;
     const raw=JSON.parse(stripJsonFence(extractGeminiText(data)));
@@ -921,11 +949,10 @@ async function generateQuizQuestions(u,count){
   }catch(e){return null}
 }
 async function generateTFStatements(u,count){
-  if(!getGeminiKey())return null;
   try{
     const context=buildGameContext(u);
     const instruction=`Você cria afirmações de verdadeiro ou falso para um app de estudos escolar brasileiro (InspiRED). Gere exatamente ${count} afirmações curtas, no nível de dificuldade adequado à série do aluno, sobre o assunto indicado no contexto (misture afirmações verdadeiras e falsas). Responda SOMENTE com um JSON válido, sem markdown, sem explicações, no formato exato: [{"s":"afirmação","v":true}]. O campo "v" é true se a afirmação for verdadeira e false se for falsa.`;
-    const res=await fetch(GEMINI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':getGeminiKey()},body:JSON.stringify({model:GEMINI_MODEL,system_instruction:instruction,input:context,store:false,generation_config:{thinking_level:'low',max_output_tokens:700}})});
+    const res=await fetch(GEMINI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:GEMINI_MODEL,system_instruction:instruction,input:context,store:false,generation_config:{thinking_level:'low',max_output_tokens:700}})});
     const data=await res.json().catch(()=>({}));
     if(!res.ok)return null;
     const raw=JSON.parse(stripJsonFence(extractGeminiText(data)));
@@ -934,11 +961,10 @@ async function generateTFStatements(u,count){
   }catch(e){return null}
 }
 async function generateMemoryPairs(u,count){
-  if(!getGeminiKey())return null;
   try{
     const context=buildGameContext(u);
     const instruction=`Você cria pares de "conceito" e "definição curta" para um jogo da memória de um app de estudos escolar brasileiro (InspiRED). Gere exatamente ${count} pares, no nível de dificuldade adequado à série do aluno, sobre o assunto indicado no contexto. As definições devem ser bem curtas (até 6 palavras) para caber em uma carta pequena. Responda SOMENTE com um JSON válido, sem markdown, sem explicações, no formato exato: [{"termo":"conceito","def":"definição curta"}].`;
-    const res=await fetch(GEMINI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':getGeminiKey()},body:JSON.stringify({model:GEMINI_MODEL,system_instruction:instruction,input:context,store:false,generation_config:{thinking_level:'low',max_output_tokens:700}})});
+    const res=await fetch(GEMINI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:GEMINI_MODEL,system_instruction:instruction,input:context,store:false,generation_config:{thinking_level:'low',max_output_tokens:700}})});
     const data=await res.json().catch(()=>({}));
     if(!res.ok)return null;
     const raw=JSON.parse(stripJsonFence(extractGeminiText(data)));
@@ -1035,6 +1061,7 @@ function escapeHtml(s){return s.replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','
 $('themeBtn').onclick=()=>{document.body.classList.toggle('dark');localStorage.theme=document.body.classList.contains('dark')?'dark':'light';$('themeBtn').textContent=document.body.classList.contains('dark')?'☀':'☾'};
 if(localStorage.theme==='dark'){$('themeBtn').textContent='☀';document.body.classList.add('dark')}
 if(localStorage.inspiredUser){try{const u=JSON.parse(localStorage.inspiredUser);if(!u.system)u.system=detectTeachingSystem(u.school);localStorage.inspiredUser=JSON.stringify(u)}catch(e){}showApp();}
+localStorage.removeItem('inspiredGeminiKey');
 updateAIStatus();
 document.querySelectorAll('.overlay').forEach(x=>x.addEventListener('click',e=>{if(e.target===x)x.style.display='none'}));
 </script>
