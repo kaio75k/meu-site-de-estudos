@@ -614,8 +614,9 @@ const GEMINI_ENDPOINT='/api/gemini';
 function updateAIStatus(){
   const el=$('aiStatus');
   if(!el)return;
-  el.textContent='● Gemini protegida no servidor';
-  el.style.color='#2e9d5b';
+  const isGitHubPages=location.hostname.endsWith('.github.io');
+  el.textContent=isGitHubPages?'● tutor local (GitHub Pages)':'● Gemini via servidor';
+  el.style.color=isGitHubPages?'#b7791f':'#2e9d5b';
 }
 
 function extractGeminiText(data){
